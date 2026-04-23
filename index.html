@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA Discipline Tracker</title>
+    <meta name="description" content="A futuristic self-improvement discipline tracker inspired by JARVIS. Track daily tasks, eliminate bad habits, and monitor your daily progress." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00f0ff">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- Animated background particles -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="scanline" aria-hidden="true"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <div class="logo-ring" aria-hidden="true">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="27" stroke="#00b4ff" stroke-width="1.5" stroke-dasharray="4 3" />
+            <circle cx="30" cy="30" r="20" stroke="#00b4ff" stroke-width="0.8" opacity="0.5" />
+            <circle cx="30" cy="30" r="5" fill="#00b4ff" opacity="0.9" />
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1 class="site-title">NOVA</h1>
+          <p class="site-subtitle">Discipline Tracker <span class="version-tag">v2.0</span></p>
+        </div>
+        <div class="header-status" aria-label="System status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label">SYSTEM ONLINE</span>
+        </div>
+      </div>
+      <div class="header-bar" aria-hidden="true"></div>
+    </header>
+
+    <!-- ===== MOBILE NAVIGATION ===== -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Main Navigation" aria-hidden="true">
+      <div class="mobile-nav-header">
+        <span class="mobile-nav-title">NOVA</span>
+        <button id="close-nav-btn" class="report-close-btn" aria-label="Close Navigation">&#10005;</button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><button class="nav-link active" data-target="dashboard"><span class="nav-icon">◈</span> Dashboard</button></li>
+        <li><button class="nav-link" data-target="progress"><span class="nav-icon">◎</span> Progress</button></li>
+        <li><button class="nav-link" data-target="timer"><span class="nav-icon">⏱</span> Timer</button></li>
+        <li><button class="nav-link" data-target="growth"><span class="nav-icon">📈</span> Growth</button></li>
+        <li><button class="nav-link" data-target="calendar"><span class="nav-icon">▦</span> Calendar</button></li>
+        <li><button class="nav-link" data-target="report"><span class="nav-icon">📊</span> Daily Report</button></li>
+      </ul>
+    </nav>
+    <div id="nav-overlay" class="nav-overlay" hidden></div>
+
+    <!-- Banner moved into Progress section -->
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <div class="grid-layout">
+
+        <!-- ===== DASHBOARD ===== -->
+        <section id="dashboard" class="mobile-section active-section">
+            <!-- Success Streak -->
+            <div class="productive-streak-card" id="productive-streak-card">
+              <div class="streak-content">
+                <div class="streak-main">
+                  <span class="streak-icon-fire">🔥</span>
+                  <span class="streak-label">STREAK: <span id="productive-streak-val">0</span> DAYS</span>
+                </div>
+                <div class="streak-info">
+                  <div class="streak-status">STATUS: <span id="streak-status-val">Getting Started</span></div>
+                  <div class="streak-message" id="streak-message-val">"You're improving."</div>
+                </div>
+              </div>
+              <div class="streak-glow"></div>
+            </div>
+
+            <!-- Start Session Action -->
+            <div class="action-card">
+              <button id="start-session-open-btn" class="neo-btn neo-btn--primary neo-btn--lg full-width">
+                <span class="btn-text">START WORK SESSION</span>
+                <span class="btn-glow" aria-hidden="true"></span>
+              </button>
+              <p class="action-hint">Commit to a task and lock-in focus.</p>
+            </div>
+
+          <!-- ===== DAILY TASKS ===== -->
+        <section class="card" id="section-tasks" aria-labelledby="tasks-heading">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">◈</span>
+            <h2 class="card-title" id="tasks-heading">Daily Tasks</h2>
+            <span class="card-badge" id="tasks-count">0</span>
+            <button id="weekly-plan-open-btn" class="neo-btn neo-btn--sm" aria-label="Edit Weekly Plan">
+              <span class="btn-text">EDIT WEEKLY PLAN</span>
+              <span class="btn-glow" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="input-row" role="group" aria-label="Add new task">
+            <input
+              type="text"
+              id="task-input"
+              class="neo-input"
+              placeholder="Enter a new task..."
+              maxlength="120"
+              autocomplete="off"
+              aria-label="New task name"
+            />
+            <button id="add-task-btn" class="neo-btn" aria-label="Add task">
+              <span class="btn-text">ADD</span>
+              <span class="btn-glow" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <ul class="task-list" id="task-list" aria-label="Task list" aria-live="polite">
+            <!-- Tasks injected by JS -->
+          </ul>
+
+          <p class="empty-state" id="tasks-empty">No tasks added yet. Stay disciplined.</p>
+        </section>
+
+        <!-- ===== AVOID THESE (BAD HABITS) ===== -->
+        <section class="card" id="section-habits" aria-labelledby="habits-heading">
+          <div class="card-header">
+            <span class="card-icon card-icon--red" aria-hidden="true">⊘</span>
+            <h2 class="card-title" id="habits-heading">Avoid These</h2>
+            <span class="card-badge card-badge--red" id="habits-count">0</span>
+          </div>
+
+          <div class="input-group" role="group" aria-label="Add bad habit">
+            <div class="input-row">
+              <input
+                type="text"
+                id="habit-input"
+                class="neo-input"
+                placeholder="Enter a bad habit..."
+                maxlength="120"
+                autocomplete="off"
+                aria-label="Bad habit name"
+              />
+              <input
+                type="number"
+                id="penalty-input"
+                class="neo-input neo-input--sm"
+                placeholder="Penalty"
+                min="0"
+                max="100"
+                aria-label="Penalty points (optional)"
+              />
+            </div>
+            <button id="add-habit-btn" class="neo-btn neo-btn--danger" aria-label="Add bad habit">
+              <span class="btn-text">ADD</span>
+              <span class="btn-glow" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <ul class="task-list" id="habit-list" aria-label="Bad habits list" aria-live="polite">
+            <!-- Habits injected by JS -->
+          </ul>
+
+          <p class="empty-state" id="habits-empty">No habits tracked. Keep it clean.</p>
+        </section>
+        </section>
+
+        <!-- ===== PROGRESS ===== -->
+        <section id="progress" class="mobile-section">
+          <!-- ===== STREAK / PUNISHMENT BANNER (injected by JS) ===== -->
+          <div id="streak-banner" class="streak-banner streak-banner--hidden" role="alert" aria-live="polite" style="grid-column: 1 / -1; margin-bottom:0;"></div>
+
+          <!-- ===== PROGRESS DISPLAY ===== -->
+          <section class="card card--progress" id="section-progress" aria-labelledby="progress-heading">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">◎</span>
+            <h2 class="card-title" id="progress-heading">Today's Progress</h2>
+          </div>
+
+          <div class="progress-center">
+            <!-- Circular ring -->
+            <div class="progress-ring-wrapper" aria-hidden="true">
+              <svg class="progress-ring" viewBox="0 0 120 120">
+                <circle class="ring-track" cx="60" cy="60" r="50" />
+                <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50"
+                  stroke-dasharray="314.16"
+                  stroke-dashoffset="314.16" />
+              </svg>
+              <div class="progress-value-wrap">
+                <span class="progress-percent" id="progress-percent">0%</span>
+                <span class="progress-micro">COMPLETE</span>
+              </div>
+            </div>
+
+            <div class="progress-meta">
+              <p class="progress-rating" id="progress-rating">—</p>
+              <p class="progress-date" id="progress-date"></p>
+            </div>
+
+            <!-- Stats row -->
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-num" id="stat-done">0</span>
+                <span class="stat-label">Done</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-box">
+                <span class="stat-num" id="stat-total">0</span>
+                <span class="stat-label">Total</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-box">
+                <span class="stat-num stat-num--red" id="stat-penalties">0</span>
+                <span class="stat-label">Penalties</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        </section>
+
+        <!-- ===== TIMER ===== -->
+        <section id="timer" class="mobile-section">
+          <section class="card card--timer" id="section-timer" aria-labelledby="timer-heading">
+            <div class="card-header">
+              <span class="card-icon" aria-hidden="true">⏱</span>
+              <h2 class="card-title" id="timer-heading">Focus Timer</h2>
+            </div>
+
+            <div class="timer-display-wrap">
+              <div id="timer-display" class="timer-display">15:00</div>
+              <div class="timer-status" id="timer-status">READY</div>
+            </div>
+
+            <div class="timer-presets">
+              <button class="neo-btn neo-btn--sm timer-preset-btn active" data-time="15"><span class="btn-text">15m</span><span class="btn-glow" aria-hidden="true"></span></button>
+              <button class="neo-btn neo-btn--sm timer-preset-btn" data-time="45"><span class="btn-text">45m</span><span class="btn-glow" aria-hidden="true"></span></button>
+              <button class="neo-btn neo-btn--sm timer-preset-btn" data-time="105"><span class="btn-text">105m</span><span class="btn-glow" aria-hidden="true"></span></button>
+            </div>
+
+            <div class="timer-controls">
+              <button id="timer-start-btn" class="neo-btn neo-btn--primary"><span class="btn-text">START</span><span class="btn-glow" aria-hidden="true"></span></button>
+              <button id="timer-pause-btn" class="neo-btn neo-btn--warning" style="display: none;"><span class="btn-text">PAUSE</span><span class="btn-glow" aria-hidden="true"></span></button>
+              <button id="timer-reset-btn" class="neo-btn neo-btn--danger"><span class="btn-text">RESET</span><span class="btn-glow" aria-hidden="true"></span></button>
+            </div>
+            
+            <p class="calendar-note" style="margin-top: 1.5rem;">Completing a session grants a +5% score bonus.</p>
+          </section>
+        </section>
+
+        <!-- ===== GROWTH ANALYTICS ===== -->
+        <section id="growth" class="mobile-section">
+          <div class="growth-container">
+            <!-- Weekly Card -->
+            <div class="card card--growth">
+              <div class="card-header">
+                <span class="card-icon" aria-hidden="true">📊</span>
+                <h2 class="card-title">Weekly Growth</h2>
+              </div>
+              <div class="growth-content">
+                <div class="growth-value-wrap">
+                  <span class="growth-percent" id="growth-weekly-val">0%</span>
+                  <span class="growth-sub">7-Day Avg</span>
+                </div>
+                <div class="growth-bar-container">
+                  <div class="growth-bar-fill" id="growth-bar-weekly" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monthly Card -->
+            <div class="card card--growth">
+              <div class="card-header">
+                <span class="card-icon" aria-hidden="true">📅</span>
+                <h2 class="card-title">Monthly Growth</h2>
+              </div>
+              <div class="growth-content">
+                <div class="growth-value-wrap">
+                  <span class="growth-percent" id="growth-monthly-val">0%</span>
+                  <span class="growth-sub">30-Day Avg</span>
+                </div>
+                <div class="growth-bar-container">
+                  <div class="growth-bar-fill growth-bar-fill--blue" id="growth-bar-monthly" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Yearly Card -->
+            <div class="card card--growth">
+              <div class="card-header">
+                <span class="card-icon" aria-hidden="true">🚀</span>
+                <h2 class="card-title">Yearly Growth</h2>
+              </div>
+              <div class="growth-content">
+                <div class="growth-value-wrap">
+                  <span class="growth-percent" id="growth-yearly-val">0%</span>
+                  <span class="growth-sub">365-Day Avg</span>
+                </div>
+                <div class="growth-bar-container">
+                  <div class="growth-bar-fill growth-bar-fill--purple" id="growth-bar-yearly" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== CALENDAR PLACEHOLDER ===== -->
+        <section id="calendar" class="mobile-section">
+        <section class="card card--calendar" id="section-calendar" aria-labelledby="calendar-heading">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">▦</span>
+            <h2 class="card-title" id="calendar-heading">Monthly Overview</h2>
+            <span class="calendar-month" id="calendar-month-label"></span>
+          </div>
+
+          <!-- Day names -->
+          <div class="calendar-weekdays" aria-label="Days of week">
+            <span>MON</span>
+            <span>TUE</span>
+            <span>WED</span>
+            <span>THU</span>
+            <span>FRI</span>
+            <span>SAT</span>
+            <span>SUN</span>
+          </div>
+
+          <!-- Calendar grid -->
+          <div class="calendar-grid" id="calendar-grid" aria-label="Calendar grid placeholder">
+            <!-- Cells injected by JS -->
+          </div>
+
+        </section>
+        </section>
+
+        <!-- ===== REPORT ===== -->
+        <section id="report" class="mobile-section">
+          <section class="card card--report" id="section-report" aria-labelledby="report-modal-title">
+            <div class="report-modal-header" style="border-bottom: 1px solid rgba(0,180,255,0.1); padding-bottom:1rem; margin-bottom:1rem;">
+              <span class="card-icon" aria-hidden="true">📊</span>
+              <h2 class="report-modal-title" id="report-modal-title">End-of-Day Report</h2>
+              <span class="report-date-label" id="report-date-label"></span>
+            </div>
+
+            <!-- Score summary -->
+            <div class="report-score-row">
+              <div class="report-ring-wrap" aria-hidden="true">
+                <svg class="report-ring" viewBox="0 0 100 100">
+                  <circle class="report-ring-track" cx="50" cy="50" r="42"/>
+                  <circle class="report-ring-fill" id="report-ring-fill" cx="50" cy="50" r="42"
+                    stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+                </svg>
+                <div class="report-ring-label">
+                  <span id="report-final-score">0%</span>
+                  <span class="report-ring-sub">FINAL</span>
+                </div>
+              </div>
+              <div class="report-rating-wrap">
+                <p class="report-rating" id="report-rating">—</p>
+                <p class="report-rating-sub">Today's performance rating</p>
+              </div>
+            </div>
+
+            <!-- Stats grid -->
+            <div class="report-stats-grid">
+              <div class="report-stat">
+                <span class="report-stat-num" id="rpt-total">0</span>
+                <span class="report-stat-lbl">Total Tasks</span>
+              </div>
+              <div class="report-stat">
+                <span class="report-stat-num report-stat-num--green" id="rpt-done">0</span>
+                <span class="report-stat-lbl">Completed</span>
+              </div>
+              <div class="report-stat">
+                <span class="report-stat-num report-stat-num--red" id="rpt-missed">0</span>
+                <span class="report-stat-lbl">Missed</span>
+              </div>
+              <div class="report-stat">
+                <span class="report-stat-num" id="rpt-task-pct">0%</span>
+                <span class="report-stat-lbl">Task %</span>
+              </div>
+              <div class="report-stat">
+                <span class="report-stat-num report-stat-num--red" id="rpt-penalty">0</span>
+                <span class="report-stat-lbl">Penalties</span>
+              </div>
+              <div class="report-stat">
+                <span class="report-stat-num report-stat-num--green" id="rpt-score">0%</span>
+                <span class="report-stat-lbl">Final Score</span>
+              </div>
+            </div>
+
+            <!-- Breakdown lists -->
+            <div class="report-breakdown">
+
+              <div class="report-section">
+                <h3 class="report-section-title report-section-title--green">&#10003; Completed Tasks</h3>
+                <ul class="report-list" id="rpt-completed-list"></ul>
+                <p class="report-empty" id="rpt-completed-empty">No tasks completed yet.</p>
+              </div>
+
+              <div class="report-section">
+                <h3 class="report-section-title report-section-title--red">&#10007; Missed Tasks</h3>
+                <ul class="report-list" id="rpt-missed-list"></ul>
+                <p class="report-empty" id="rpt-missed-empty">No missed tasks.</p>
+              </div>
+
+              <div class="report-section">
+                <h3 class="report-section-title report-section-title--orange">&#9888; Triggered Bad Habits</h3>
+                <ul class="report-list" id="rpt-habits-list"></ul>
+                <p class="report-empty" id="rpt-habits-empty">No bad habits triggered today.</p>
+              </div>
+
+            </div>
+          </section>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer" aria-label="Site footer">
+      <span>NOVA System &copy; 2026</span>
+      <span class="footer-divider" aria-hidden="true">|</span>
+      <span>Built for those who never stop improving.</span>
+    </footer>
+
+    <!-- Toast notification container (populated by JS) -->
+    <div id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+    <!-- ===== WEEKLY PLAN MODAL ===== -->
+    <div id="weekly-overlay" class="report-overlay" role="dialog" aria-modal="true" aria-labelledby="weekly-modal-title" hidden>
+      <div class="report-modal weekly-modal">
+        <div class="report-modal-header">
+          <span class="card-icon" aria-hidden="true">📅</span>
+          <h2 class="report-modal-title" id="weekly-modal-title">Weekly Plan Template</h2>
+          <button id="weekly-close-btn" class="report-close-btn" aria-label="Close weekly plan">&#10005;</button>
+        </div>
+        
+        <div class="weekly-tabs" id="weekly-tabs" role="tablist" aria-label="Days of the week">
+          <button class="weekly-tab active" role="tab" aria-selected="true" data-day="Monday">MON</button>
+          <button class="weekly-tab" role="tab" aria-selected="false" data-day="Tuesday">TUE</button>
+          <button class="weekly-tab" role="tab" aria-selected="false" data-day="Wednesday">WED</button>
+          <button class="weekly-tab" role="tab" aria-selected="false" data-day="Thursday">THU</button>
+          <button class="weekly-tab" role="tab" aria-selected="false" data-day="Friday">FRI</button>
+          <button class="weekly-tab" role="tab" aria-selected="false" data-day="Saturday">SAT</button>
+          <button class="weekly-tab" role="tab" aria-selected="false" data-day="Sunday">SUN</button>
+        </div>
+
+        <div class="weekly-content">
+          <div class="input-row" role="group" aria-label="Add template task">
+            <input type="text" id="weekly-task-input" class="neo-input" placeholder="Enter a task for Monday..." maxlength="120" autocomplete="off" aria-label="New template task name" />
+            <button id="add-weekly-task-btn" class="neo-btn" aria-label="Add template task">
+              <span class="btn-text">ADD</span>
+              <span class="btn-glow" aria-hidden="true"></span>
+            </button>
+          </div>
+          <ul class="task-list" id="weekly-task-list" aria-label="Template task list" aria-live="polite">
+            <!-- Template tasks injected by JS -->
+          </ul>
+          <p class="empty-state" id="weekly-tasks-empty">No tasks planned for this day.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SESSION SETUP MODAL ===== -->
+    <div id="session-overlay" class="report-overlay" role="dialog" aria-modal="true" aria-labelledby="session-modal-title" hidden>
+      <div class="report-modal session-modal">
+        <div class="report-modal-header">
+          <span class="card-icon" aria-hidden="true">⏱</span>
+          <h2 class="report-modal-title" id="session-modal-title">Initialize Session</h2>
+          <button id="session-close-btn" class="report-close-btn" aria-label="Close session setup">&#10005;</button>
+        </div>
+        
+        <div class="session-content">
+          <div class="session-field">
+            <label class="session-label">SELECT TASK</label>
+            <select id="session-task-select" class="neo-input full-width">
+              <!-- Options injected by JS -->
+            </select>
+            <p id="session-no-tasks" class="empty-state" style="display:none; margin-top:0.5rem;">No incomplete tasks found. Add some first!</p>
+          </div>
+
+          <div class="session-field">
+            <label class="session-label">SELECT DURATION</label>
+            <div class="session-durations">
+              <button class="neo-btn neo-btn--sm session-duration-btn active" data-min="15">15 MIN</button>
+              <button class="neo-btn neo-btn--sm session-duration-btn" data-min="45">45 MIN</button>
+              <button class="neo-btn neo-btn--sm session-duration-btn" data-min="105">1H 45M</button>
+            </div>
+          </div>
+
+          <button id="session-confirm-btn" class="neo-btn neo-btn--primary full-width" style="margin-top: 1rem;">
+            <span class="btn-text">LOCK IN SESSION</span>
+            <span class="btn-glow" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SESSION COMPLETE MODAL ===== -->
+    <div id="session-complete-overlay" class="report-overlay report-overlay--success" role="dialog" aria-modal="true" hidden>
+      <div class="report-modal session-complete-modal">
+        <div class="session-complete-icon">✓</div>
+        <h2 class="session-complete-title">SESSION COMPLETE</h2>
+        <p class="session-complete-msg">Objective achieved. Your discipline is growing.</p>
+        
+        <div class="session-complete-actions">
+          <button id="session-mark-complete-btn" class="neo-btn neo-btn--primary full-width">
+            <span class="btn-text">MARK TASK AS COMPLETE</span>
+          </button>
+          <button id="session-another-btn" class="neo-btn full-width">
+            <span class="btn-text">START ANOTHER SESSION</span>
+          </button>
+          <button id="session-exit-btn" class="neo-btn neo-btn--danger full-width">
+            <span class="btn-text">EXIT TO DASHBOARD</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
